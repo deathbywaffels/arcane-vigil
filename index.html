@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Arcane Vigil</title>
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header id="topbar">
+      <h1>Arcane Vigil</h1>
+      <div id="topbar-essence">
+        <span class="essence-icon">◆</span>
+        <span id="topbar-essence-value">0</span>
+      </div>
+    </header>
+
+    <div id="game-wrap">
+      <canvas id="game" width="960" height="600"></canvas>
+
+      <div id="hud" class="hidden">
+        <div id="hud-hp-row">
+          <div id="hud-hp-bar"><div id="hud-hp-fill"></div></div>
+          <span id="hud-hp-text">100/100</span>
+        </div>
+        <div id="hud-wave">Wave 1</div>
+        <div id="hud-session-essence">◆ <span id="hud-session-essence-value">0</span></div>
+      </div>
+
+      <!-- Hub / pre-run menu -->
+      <section id="hub-screen" class="overlay">
+        <h2>The Vigil Hub</h2>
+        <p class="hub-sub">Spend Blue Essence earned from bosses on permanent unlocks, then start a run.</p>
+
+        <div class="hub-columns">
+          <div class="hub-col">
+            <h3>Weapon</h3>
+            <div id="weapon-list" class="option-list"></div>
+          </div>
+
+          <div class="hub-col">
+            <h3>Permanent Upgrades</h3>
+            <div id="upgrade-list" class="option-list"></div>
+          </div>
+        </div>
+
+        <button id="start-run-btn" class="primary-btn">Start Run</button>
+        <p class="hub-hint">Move: WASD / Arrow Keys · Jump: Space (dodge) · Shoot: Click &amp; hold toward cursor</p>
+      </section>
+
+      <!-- Level up screen -->
+      <section id="levelup-screen" class="overlay hidden">
+        <h2>Wave Cleared</h2>
+        <p id="levelup-sub" class="hub-sub">Choose an upgrade</p>
+        <div id="levelup-choices" class="choice-row"></div>
+      </section>
+
+      <!-- Game over screen -->
+      <section id="gameover-screen" class="overlay hidden">
+        <h2>You Fell</h2>
+        <p id="gameover-stats" class="hub-sub"></p>
+        <button id="return-hub-btn" class="primary-btn">Return to Hub</button>
+      </section>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
